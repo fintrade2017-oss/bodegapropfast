@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Inversión Consolidado - Proyecto Enoturístico Sanlúcar</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #c9a66b;
+            --dark-neutral: #2c2c2c;
+            --light-neutral: #f9f9f9;
+            --border-color: #e0e0e0;
+            --alert-color: #d35400;
+            --danger-color: #c0392b;
+            --success-color: #27ae60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-neutral);
+            background-color: #f4f4f6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .translation-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+
+        .translation-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .ad-links-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .ad-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--secondary-color);
+            color: var(--dark-neutral);
+            padding: 10px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .ad-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .email-container {
+            position: relative;
+            display: inline-block;
+            margin: 10px 0 20px 0;
+        }
+
+        .email-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .email-trigger:hover {
+            color: var(--primary-color);
+            background: rgba(201, 166, 107, 0.1);
+        }
+
+        .email-popup {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            min-width: 280px;
+        }
+
+        .email-container:hover .email-popup {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .email-popup h4 {
+            margin: 0 0 10px 0;
+            color: var(--primary-color);
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .email-popup a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .header-title-area {
+            flex: 1;
+        }
+
+        .header-logo {
+            max-height: 85px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 4px solid var(--secondary-color);
+            padding-left: 12px;
+            margin-top: 35px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 15px;
+            margin-top: 25px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin: 0 0 15px 0;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: var(--light-neutral);
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .alert-box {
+            background-color: #fff9f2;
+            border-left: 4px solid var(--alert-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .alert-box h3 {
+            margin-top: 0;
+            color: var(--alert-color);
+            text-transform: uppercase;
+            font-size: 16px;
+            border: none;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .asset-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 54, 93, 0.8);
+            color: white;
+            padding: 8px 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column-reverse; align-items: flex-start; gap: 15px; }
+            .image-gallery { grid-template-columns: 1fr; }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #eaeaea !important;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .badge {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: bold;
+            vertical-align: middle;
+            text-transform: uppercase;
+            margin-left: 5px;
+        }
+
+        .badge-success { background-color: var(--success-color); }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8f9fa;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-weight: bold;
+            font-size: 13px;
+            gap: 10px;
+        }
+
+        .flow-step {
+            background: white;
+            padding: 12px 18px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            flex: 1;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            color: var(--secondary-color);
+            font-size: 22px;
+        }
+
+        .lang-en {
+            display: none;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<button class="translation-btn" onclick="toggleTranslation()">
+    🌐 Idioma / Language: <span id="langText">English</span>
+</button>
+
+<div class="container">
+    <header>
+        <div class="header-content">
+            <div class="header-title-area">
+                <h1 class="lang-es">Plan Estratégico de Adquisición Consolidada y Desarrollo Hospitalidad</h1>
+                <h1 class="lang-en">Strategic Plan for Consolidated Acquisition and Hospitality Development</h1>
+                <p class="lang-es" style="margin: 5px 0 0 0; color: var(--secondary-color); font-weight: bold; font-size: 16px;">Ecosistema Vitivinícola e Inmobiliario Dual · Sanlúcar de Barrameda</p>
+                <p class="lang-en" style="margin: 5px 0 0 0; color: var(--secondary-color); font-weight: bold; font-size: 16px;">Dual Winery & Real Estate Ecosystem · Sanlúcar de Barrameda</p>
+            </div>
+            <img src="images/logoorleans.png" alt="Logo Orleans Borbón" class="header-logo">
+        </div>
+        <div class="meta-info">
+            <span class="lang-es"><strong>Origen del Proyecto:</strong> Francisco Pizarro (COO)</span>
+            <span class="lang-en"><strong>Project Origin:</strong> Francisco Pizarro (COO)</span>
+            <span class="lang-es"><strong>Fecha:</strong> Junio 2026</span>
+            <span class="lang-en"><strong>Date:</strong> June 2026</span>
+            <span class="lang-es"><strong>Clasificación:</strong> Confidencial / Mesa de Inversión</span>
+            <span class="lang-en"><strong>Classification:</strong> Confidential / Investment Board</span>
+        </div>
+    </header>
+
+    <section>
+        <h2 class="lang-es">1. Resumen Ejecutivo de la Visión Dual</h2>
+        <h2 class="lang-en">1. Executive Summary of the Dual Vision</h2>
+        <p class="lang-es">El presente informe detalla la viabilidad de una operación corporativa de consolidación de mercado única en el Marco de Jerez: la <strong>adquisición simultánea de dos bodegas históricas complementarias</strong> en el centro urbano de Sanlúcar de Barrameda. Esta estrategia unifica un músculo industrial masivo con un activo patrimonial catalogado, transformando los excedentes inmobiliarios en un <strong>Complejo Hotelero Boutique de 4 Estrellas Superior</strong> plenamente integrado con el entorno cultural público colindante.</p>
+        <p class="lang-en">This report outlines the viability of a unique market consolidation corporate operation within the Sherry framework: the <strong>simultaneous acquisition of two complementary historical wineries</strong> in downtown Sanlúcar de Barrameda. This strategy unifies a massive industrial muscle with a landmark heritage asset, transforming real estate surpluses into a <strong>4-Star Superior Boutique Hotel Complex</strong> fully integrated with the adjacent public cultural environment.</p>
+        
+        <div class="flow-diagram">
+            <div class="flow-step" style="border-left: 4px solid var(--primary-color);">
+                <span class="lang-es"><strong>Target A: Orleans Borbón (CIF A11000841)</strong><br><small>Músculo Industrial: 500k L<br>Casco Eiffel · Embotellado</small></span>
+                <span class="lang-en"><strong>Target A: Orleans Borbón (CIF A11000841)</strong><br><small>Industrial Muscle: 500k L<br>Eiffel Vaults · Bottling</small></span>
+            </div>
+            <div class="flow-arrow">&plus;</div>
+            <div class="flow-step" style="border-left: 4px solid var(--secondary-color);">
+                <span class="lang-es"><strong>Target B: Bodega San Juan de Dios (La Guita)</strong><br><small>Núcleo Hotelero: 500k L<br>Soleras históricas · 6.800 m² Terreno</small></span>
+                <span class="lang-en"><strong>Target B: San Juan de Dios Winery (La Guita)</strong><br><small>Hotel Core: 500k L<br>Historic soleras · 6.800 m² Plot</small></span>
+            </div>
+            <div class="flow-arrow">&rArr;</div>
+            <div class="flow-step" style="background: var(--primary-color); color: white; border: none;">
+                <span class="lang-es"><strong>ECOSISTEMA UNIFICADO</strong><br><small>Hotel 4* Sup (55 Llaves)<br>Sinergia Turística / Centro Cultural</small></span>
+                <span class="lang-en"><strong>UNIFIED ECOSYSTEM</strong><br><small>Hotel 4* Sup (55 Keys)<br>Tourism Synergy / Cultural Hub</small></span>
+            </div>
+        </div>
+
+        <div class="ad-links-container">
+            <a href="https://www.agroanuncios.es/pj123724/Venta-de-Bodega-elaboradora-de-vinos-brandi-do-jerezsherry-en-Cadiz.html" target="_blank" class="ad-link">
+                🏠 Target A: Orleans Borbón Ad
+            </a>
+            <a href="https://www.agroanuncios.es/pj125810/Venta-de-Bodega-antigua-de-vinos-brandi-do-jerezsherry-en-Cadiz.html" target="_blank" class="ad-link">
+                🏠 Target B: San Juan de Dios Ad
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="lang-es">2. Identificación de Activos y Perímetros Registrales</h2>
+        <h2 class="lang-en">2. Asset Identification and Registry Perimeters</h2>
+        <div class="grid-2">
+            <div class="highlight-box" style="margin:0;">
+                <span class="badge" style="margin:0 0 10px 0; background: var(--primary-color);">Complejo A</span>
+                <img src="images/bodega.jpg" alt="Bodega Orleans Borbón" class="asset-image">
+                <strong>Bodegas Infantes de Orleans Borbón S.A.E.</strong>
+                <p class="lang-es" style="font-size: 13px; margin-top:10px;">
+                    <strong>Suelo/Construido:</strong> 18.161 m² / 2.735 m²<br>
+                    <strong>Estructura Física:</strong> Planta embotelladora tecnificada, depósitos inox de estabilización y núcleo operativo de marcas.<br>
+                    <strong>Precio de Adquisición:</strong> 10.000.000 €
+                </p>
+                <p class="lang-en" style="font-size: 13px; margin-top:10px;">
+                    <strong>Plot/Built Size:</strong> 18,161 sqm / 2,735 sqm<br>
+                    <strong>Physical Setup:</strong> Automated bottling plant, stainless steel stabilization tanks, and core brand headquarters.<br>
+                    <strong>Acquisition Price:</strong> €10,000,000
+                </p>
+            </div>
+            <div class="highlight-box" style="margin:0; border-left-color: var(--secondary-color);">
+                <span class="badge" style="margin:0 0 10px 0; background: var(--secondary-color); color:var(--dark-neutral)">Complejo B</span>
+                <img src="images/foto4.png" alt="Bodega San Juan de Dios" class="asset-image">
+                <strong>Bodega San Juan de Dios (Grupo Estévez - La Guita)</strong>
+                <p class="lang-es" style="font-size: 13px; margin-top:10px;">
+                    <strong>Suelo/Construido:</strong> 13.500 m² / 6.700 m² de bodegas privadas (Resto: patios abiertos y almacenes secundarios).<br>
+                    <strong>Ubicación Prime:</strong> Calle Misericordia Nº 1, Barrio Alto, Sanlúcar de Barrameda.<br>
+                    <strong>Precio de Adquisición:</strong> 4.500.000 € (333,3 €/m² de suelo)
+                </p>
+                <p class="lang-en" style="font-size: 13px; margin-top:10px;">
+                    <strong>Plot/Built Size:</strong> 13,500 sqm / 6,700 sqm of private cellars (Balance: open patios and secondary warehouses).<br>
+                    <strong>Prime Location:</strong> Misericordia St. #1, Barrio Alto, Sanlúcar de Barrameda.<br>
+                    <strong>Acquisition Price:</strong> €4,500,000 (€333.3/sqm of plot)
+                </p>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3181.0!2d-6.1478!3d36.7482!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0dc5c3b5b5b5b5b%3A0x0!2sPlaza%20de%20la%20Victoria%2C%204%2C%2011540%20Sanl%C3%BAcar%20de%20Barrameda%2C%20C%C3%A1diz!5e0!3m2!1ses!2ses!4v1635951234567!5m2!1ses!2ses" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div class="email-container">
+            <a href="#" class="email-trigger">
+                <span class="lang-es">✉️ Ficha de Contacto Compartida (M&A)</span>
+                <span class="lang-en">✉️ Shared Contact File (M&A)</span>
+            </a>
+            <div class="email-popup">
+                <h4>Canal Directo de Gestión</h4>
+                <p><strong>Contacto General:</strong> mpguzman@ciatorrebreva.com</p>
+                <p><strong>Vinculación Operativa:</strong> Compañía de Torrebreva S.A. / Red de Propietarios Históricos Sanlúcar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="lang-es">3. Historial de los Target y Legado Monumental</h2>
+        <h2 class="lang-en">3. Target History and Monumental Legacy</h2>
+        
+        <h3 class="lang-es">Target A: La Huella Real y la Ingeniería de Eiffel (1917)</h3>
+        <h3 class="lang-en">Target A: Royal Heritage & Eiffel Engineering (1917)</h3>
+        <p class="lang-es">Establecida operativamente a principios del siglo XX por los Infantes de Orleans y Borbón, miembros de la Familia Real Española ligados a los Duques de Montpensier. Su edificación es un hito de la arquitectura industrial andaluza, destacando sus naves de crianza cuyas armaduras y vigas de hierro forjado fueron proyectadas directamente por el estudio del ingeniero francés <strong>Gustave Eiffel</strong>, un valor de marca insustituible para el cliente internacional.</p>
+        <p class="lang-en">Operationally established in the early 20th century by the Infantes of Orleans and Borbón, members of the Spanish Royal Family linked to the Dukes of Montpensier. Its structure stands as a milestone of Andalusian industrial architecture, featuring aging cellars whose wrought-iron trusses and beams were directly designed by the studio of the French engineer <strong>Gustave Eiffel</strong>—an irreplaceable brand asset for international clients.</p>
+
+        <h3 class="lang-es">Target B: Bodega San Juan de Dios y el Legado del Grupo Estévez</h3>
+        <h3 class="lang-en">Target B: San Juan de Dios Winery & Estévez Group Legacy</h3>
+        <p class="lang-es">Antiguo Hospital de la Santa Misericordia (Siglo XVI), convertido en bodega en 1867. Alberga las soleras históricas de la Manzanilla <em>La Guita</em> (fundada en 1852 por Domingo Pérez Marín) y custodia el Cristo de las Misericordias (talla renacentista del S. XVI). El Grupo Estévez controla el ciclo completo al ser uno de los mayores propietarios de viñedos en <strong>tierra de albariza</strong> en el Marco de Jerez, otorgando máxima resiliencia en márgenes.</p>
+        <p class="lang-en">Former Hospital of the Holy Mercy (16th century), converted to winery in 1867. Houses the historic soleras of Manzanilla <em>La Guita</em> (founded in 1852 by Domingo Pérez Marín) and safeguards the Christ of the Mercies (Renaissance sculpture, 16th century). The Estévez Group controls the full cycle as one of the largest vineyard owners in <strong>albariza soil</strong> in the Marco de Jerez, granting maximum margin resilience.</p>
+
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <img src="images/botellaorleansborbon.png" alt="Botella Orleans Borbón">
+                <div class="gallery-caption lang-es">Botella de Orleans Borbón</div>
+                <div class="gallery-caption lang-en">Orleans Borbón Bottle</div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/foto1.png" alt="Bodega San Juan de Dios">
+                <div class="gallery-caption lang-es">Vista de la Bodega San Juan de Dios</div>
+                <div class="gallery-caption lang-en">San Juan de Dios Winery View</div>
+            </div>
+        </div>
+
+        <div class="highlight-box" style="border-left-color: var(--alert-color); background-color: #fbf8f3;">
+            <p class="lang-es"><strong>Actualización Estratégica:</strong> El Grupo Estévez ha implementado un plan de expansión internacional respaldado por Extenda para posicionar sus marcas —en especial <em>La Guita</em>, <em>Tío Diego</em> (Valdespino) y <em>Marqués del Real Tesoro</em>— en mercados de alta proyección en <strong>América y Asia</strong>, reduciendo riesgos geopolíticos y diversificando ingresos.</p>
+            <p class="lang-en"><strong>Strategic Update:</strong> The Estévez Group has implemented an international expansion plan supported by Extenda to position its flagship brands—especially <em>La Guita</em>, <em>Tío Diego</em> (Valdespino) and <em>Marqués del Real Tesoro</em>—in high-growth markets in <strong>America and Asia</strong>, reducing geopolitical risks and diversifying revenue streams.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="lang-es">4. El Proyecto de Hospitalidad: Hotel Boutique 4★ Superior</h2>
+        <h2 class="lang-en">4. The Hospitality Project: 4★ Superior Boutique Hotel</h2>
+        <p class="lang-es">La reconversión del inmueble de San Juan de Dios a hotel boutique de súper lujo (55 habitaciones) capitaliza directamente el flujo de turismo internacional en Sanlúcar de Barrameda, inmune a los aranceles de exportación de mercancías. El hotel se levantará sobre los 6.800 m² de patios y almacenes en desuso, aprovechando el estudio de viabilidad urbanística ya aprobado por la Junta de Andalucía.</p>
+        <p class="lang-en">The conversion of the San Juan de Dios property to a super-luxury boutique hotel (55 rooms) directly captures international tourism traffic in Sanlúcar de Barrameda, immune to export tariffs on goods. The hotel will be built over the 6,800 sqm of unused courtyards and secondary warehouses, leveraging the urban planning feasibility study already approved by the Regional Andalusian Government.</p>
+
+        <ul>
+            <li class="lang-es"><strong>Sinergia de Destilados Propios:</strong> Las naves privadas de crianza ($6.700\text{ m}^2$) albergarán las soleras destinadas a surtir en exclusiva los bares del hotel con rones y brandis viejos premium de producción propia.</li>
+            <li class="lang-en"><strong>In-House Distillates Synergy:</strong> The private aging vaults (6,700 sqm) will hold the soleras engineered to exclusively supply the hotel bars with ultra-premium, in-house aged rums and mature brandies.</li>
+            
+            <li class="lang-es"><strong>Enfoque Inmobiliario Mixto:</strong> Posicionar la Bodega de San Juan de Dios como un "activo refugio" de carácter irreproducible en el Barrio Alto, cuyo valor se potencia gracias al fuerte marketing internacional que ya poseen las marcas del grupo en el extranjero.</li>
+            <li class="lang-en"><strong>Mixed Real Estate Focus:</strong> Position the San Juan de Dios Winery as an irreplaceable "safe asset" in the Barrio Alto, whose value is enhanced by the strong international marketing already held by the group's brands abroad.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2 class="lang-es">5. Estructura de Financiación e Ingeniería Financiera (Apalancamiento USD)</h2>
+        <h2 class="lang-en">5. Financing Structure & Financial Engineering (USD Leverage)</h2>
+        <p class="lang-es">La operación consolidada se financia al 100% mediante una línea de crédito institucional estructurada en <strong>USD</strong> para optimizar el coste de capital:</p>
+        <p class="lang-en">The consolidated operation is 100% funded through an institutional credit line structured in <strong>USD</strong> to optimize capital costs:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th class="lang-es">Concepto de Inversión (Capex)</th>
+                    <th class="lang-en">Investment Concept (Capex)</th>
+                    <th class="lang-es">Coste Estimado (€)</th>
+                    <th class="lang-en">Estimated Cost (€)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="lang-es">Adquisición Target A (Orleans Borbón)</td>
+                    <td class="lang-en">Target A Acquisition (Orleans Borbón)</td>
+                    <td>10.000.000 €</td>
+                    <td>€10,000,000</td>
+                </tr>
+                <tr>
+                    <td class="lang-es">Adquisición Target B (San Juan de Dios - Parte Privada)</td>
+                    <td class="lang-en">Target B Acquisition (San Juan de Dios - Private Section)</td>
+                    <td>4.500.000 €</td>
+                    <td>€4,500,000</td>
+                </tr>
+                <tr>
+                    <td class="lang-es">Construcción e Interiorismo Hotel 4★ Sup (55 llaves)</td>
+                    <td class="lang-en">Hotel 4★ Sup Construction & Fit-Out (55 keys)</td>
+                    <td>6.600.000 €</td>
+                    <td>€6,600,000</td>
+                </tr>
+                <tr>
+                    <td class="lang-es">Gastos de Estructuración, Legal y M&A (3%)</td>
+                    <td class="lang-en">Structuring, Legal & M&A Fees (3%)</td>
+                    <td>633.000 €</td>
+                    <td>€633,000</td>
+                </tr>
+                <tr class="total-row">
+                    <td class="lang-es">INVERSIÓN TOTAL DEL GRUPO</td>
+                    <td class="lang-en">TOTAL GROUP INVESTMENT</td>
+                    <td>21.733.000 €</td>
+                    <td>€21,733,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="highlight-box">
+            <span class="badge badge-success" style="margin-bottom:10px;">USD Credit Line</span>
+            <p class="lang-es"><strong>Condiciones de la Línea:</strong> Tipo de interés fijo del <strong>1,00% anual</strong> con amortización lineal a 15 años. El servicio anual promedio de la deuda se estima en <strong>1.665.000 €</strong>. Se establece una <strong>cobertura natural (Natural Hedging)</strong>: las exportaciones premium de ron, brandi y manzanilla a EE.UU. se facturarán directamente en USD, generando divisas que cubren holgadamente los pagos del préstamo sin fricciones de tipo de cambio.</p>
+            <p class="lang-en"><strong>Credit Line Conditions:</strong> Fixed interest rate of <strong>1.00% per annum</strong> with linear amortization over 15 years. The average annual debt service is estimated at <strong>€1,665,000</strong>. A <strong>natural hedging</strong> mechanism is established: premium exports of rum, brandy, and manzanilla to the US market will be invoiced directly in USD, producing currency inflows that fully cover loan repayments without foreign exchange frictions.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="lang-es">6. Proyecciones Financieras Unificadas y Retorno (ROI)</h2>
+        <h2 class="lang-en">6. Unified Financial Projections and Return (ROI)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="lang-es">Unidad de Negocio</th>
+                    <th class="lang-en">Business Unit</th>
+                    <th class="lang-es">Premisas de Operación</th>
+                    <th class="lang-en">Operational Premises</th>
+                    <th class="lang-es">EBITDA Anual (€)</th>
+                    <th class="lang-en">Annual EBITDA (€)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="lang-es"><strong>División Hotelera (4★ Sup)</strong></td>
+                    <td class="lang-en"><strong>Hospitality Division (4★ Sup)</strong></td>
+                    <td class="lang-es">55 habs. al 72% ocupación · ADR 240 €</td>
+                    <td class="lang-en">55 rooms at 72% occupancy · ADR €240</td>
+                    <td>1.214.136 €</td>
+                    <td>€1,214,136</td>
+                </tr>
+                <tr>
+                    <td class="lang-es"><strong>División Vitivinícola y Destilados</strong></td>
+                    <td class="lang-en"><strong>Winery & Spirits Division</strong></td>
+                    <td class="lang-es">1.000.000 L Totales (Venta directa hotel e internacional)</td>
+                    <td class="lang-en">1,000,000 L Total (Direct hotel sales & international)</td>
+                    <td>2.800.000 €</td>
+                    <td>€2,800,000</td>
+                </tr>
+                <tr style="background:#eaeaea; font-weight:bold;">
+                    <td class="lang-es" colspan="2">EBITDA CONSOLIDADO DEL ECOSISTEMA</td>
+                    <td class="lang-en" colspan="2">CONSOLIDATED ECOSYSTEM EBITDA</td>
+                    <td>4.014.136 €</td>
+                    <td>€4,014,136</td>
+                </tr>
+                <tr>
+                    <td class="lang-es" colspan="2">(-) Servicio de la Deuda Financiera USD (1%)</td>
+                    <td class="lang-en" colspan="2">(-) USD Financial Debt Service (1%)</td>
+                    <td>-1.665.000 €</td>
+                    <td>-€1,665,000</td>
+                </tr>
+                <tr class="total-row">
+                    <td class="lang-es" colspan="2">FLUJO NETO DISPONIBLE ANUAL (Free Cash Flow)</td>
+                    <td class="lang-en" colspan="2">ANNUAL NET FREE CASH FLOW</td>
+                    <td>2.349.136 €</td>
+                    <td>€2,349,136</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <ul>
+            <li class="lang-es"><strong>ROI Efectivo Anual:</strong> <strong style="color:var(--success-color);">18,47% anual</strong> sobre el capital total movilizado.</li>
+            <li class="lang-en"><strong>Effective Annual ROI:</strong> <strong style="color:var(--success-color);">18.47% per annum</strong> relative to the total deployed capital.</li>
+            
+            <li class="lang-es"><strong>Plazo de Recuperación Ajustado (Payback):</strong> <strong>5,4 años</strong> neto utilizando el flujo de caja disponible.</li>
+            <li class="lang-en"><strong>Adjusted Payback Period:</strong> <strong>5.4 years</strong> net using available free cash flow.</li>
+        </ul>
+    </section>
+
+    <section class="alert-box">
+        <h3 class="lang-es">⚠️ Directrices de Blindaje para la Mesa de Negociación</h3>
+        <h3 class="lang-en">⚠️ Safeguard Directives for the Negotiation Board</h3>
+        <ol>
+            <li class="lang-es"><strong>Auditoría de Cuota de Mercado:</strong> Exigir el desglose exacto del porcentaje de ingresos netos que representa el mercado de EE.UU. frente al mercado asiático y nacional para blindar las proyecciones frente a aranceles.</li>
+            <li class="lang-en"><strong>Market Share Audit:</strong> Demand exact breakdown of net revenue percentage from US vs. Asian and domestic markets to hedge projections against tariff impacts.</li>
+            
+            <li class="lang-es"><strong>Pacto de Suministro con Torrebreva:</strong> Exigir el blindaje de aprovisionamiento de materia prima agrícola con la Compañía de Torrebreva S.A. para proteger los costes del millón de litros de producción unificada.</li>
+            <li class="lang-en"><strong>Torrebreva Supply Pact:</strong> Secure a binding agricultural raw material sourcing agreement with Compañía de Torrebreva S.A. to hedge production costs across the unified one-million-liter output.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <p>© 2026 Propfastinvest Group Ltd. - Auditoría de Adquisición Dual y Viabilidad de Hospitalidad de Lujo - Sanlúcar de Barrameda</p>
+    </footer>
+</div>
+
+<script>
+    let currentLang = 'es';
+    
+    function toggleTranslation() {
+        const esElements = document.querySelectorAll('.lang-es');
+        const enElements = document.querySelectorAll('.lang-en');
+        const langText = document.getElementById('langText');
+        
+        if (currentLang === 'es') {
+            esElements.forEach(el => el.style.display = 'none');
+            enElements.forEach(el => el.style.display = 'block');
+            langText.textContent = 'Español';
+            currentLang = 'en';
+        } else {
+            esElements.forEach(el => el.style.display = 'block');
+            enElements.forEach(el => el.style.display = 'none');
+            langText.textContent = 'English';
+            currentLang = 'es';
+        }
+    }
+</script>
+
+</body>
+</html>
